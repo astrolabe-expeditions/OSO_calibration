@@ -16,9 +16,8 @@ MS5837 sensor_bar30;
 
 // declare the pins
 //const int buzzer = 26;
-const int led = 9;        //25
-const int start5v = 4;
-//const int start12v = 27;
+const int led = 25;        //25
+const int start5v = 4;   // 27 pour SensOcean, 4 pour Littobs <2.5, 14 pour Littobs >= 2.5
 
 float bar30_pressure, bar30_temp, bar30_depth, bar30_alt;
 

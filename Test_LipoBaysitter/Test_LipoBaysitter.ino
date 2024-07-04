@@ -6,8 +6,8 @@ Instruction :
 */
 
 // pin declaration if needed
-//const int ledpin = XX; 
-const int startpin = 27; 
+//const int ledpin = XX;  //25 pour LO
+const int startpin = 27; // 27 pour SensOcean, 4 pour Littobs <2.5, 14 pour Littobs >= 2.5
 
 #include <SparkFunBQ27441.h>            // Batterie fuel gauge lipo babysister
 #include <Wire.h>                       //enable I2C.

@@ -7,7 +7,7 @@ Instruction :
 
 // pin declaration if needed
 //const int ledpin = XX; 
-const int startpin = 27; 
+const int startpin = 27;  // 27 pour SensOcean, 4 pour Littobs <2.5, 14 pour Littobs >= 2.5
 
 
 // Library

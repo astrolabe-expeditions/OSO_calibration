@@ -1,13 +1,12 @@
 /* Code for testing DS18B20 sensors
 Instruction : 
-- Change the pin number for startpin et ledpin if needed (and comment or uncomment pin setup in void setup)
-- change the pin number for serial GPS if needed in the void setup
+- Change the pin number for startpin if needed 
 - upload the code on device and read and send command from serial monitor
 */
 
 // pin declaration if needed
-//const int ledpin = XX; 
-const int startpin = 27; //4; 
+// led = 25 sur LO
+const int startpin = 4; // 27 pour SensOcean, 4 pour Littobs <2.5, 14 pour Littobs >= 2.5
 
 
 #include <DallasTemperature.h>          // pour capteur ds18b20
@@ -23,8 +22,7 @@ void setup() {
   // pin initialisation
   pinMode(startpin, OUTPUT);
   digitalWrite(startpin, HIGH);
-  // pinMode(ledpin, OUTPUT);
-  // digitalWrite(ledpin, HIGH);
+
   delay(1000);
 
   Serial.begin(115200);                        // communication PC 
@@ -33,17 +31,13 @@ void setup() {
 
 
 
-
 void loop() {
 
   mes_temp_int();
 
-
-
   delay(1000);
 
 }
-
 
 
 

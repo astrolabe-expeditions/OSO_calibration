@@ -44,7 +44,7 @@ String model;
 
 // si besoin selon les configurations des PCB
 //const int led = 25;
-const int en5v = 4; //27; SO     4;LO    ou  14;LO >= 2.5
+const int en5v = 4; // 27 pour SensOcean, 4 pour Littobs <2.5, 14 pour Littobs >= 2.5
 
 
 void setup() {

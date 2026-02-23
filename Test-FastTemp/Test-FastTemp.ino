@@ -16,8 +16,8 @@ TSYS01 sensor;
 
 // declare the pins
 // const int buzzer = 26;
-const int led = 9;     //25 pour LO, 9 ?
-const int start5v = 4;   // 27 pour SensOcean, 4 pour Littobs <2.5, 14 pour Littobs >= 2.5
+const int led = 9;     //25
+const int start5v = 4;
 //const int start12v = 27;
 
 

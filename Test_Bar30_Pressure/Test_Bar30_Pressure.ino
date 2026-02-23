@@ -12,14 +12,14 @@ Buzzer will be cut
 #include "MS5837.h"
 
 // declare the sensors
-MS5837 sensor_bar30;
+MS5837 sensor;
 
 // declare the pins
 //const int buzzer = 26;
-const int led = 25;        //25
-const int start5v = 4;   // 27 pour SensOcean, 4 pour Littobs <2.5, 14 pour Littobs >= 2.5
+const int led = 9;        //25
+const int start5v = 4;
+//const int start12v = 27;
 
-float bar30_pressure, bar30_temp, bar30_depth, bar30_alt;
 
 
 void setup() {   // setup is running just one at startup
@@ -39,25 +39,10 @@ void setup() {   // setup is running just one at startup
   // initialize I2C protocole
   Wire.begin();
 
-  delay(250);
-
-  bar30_init();
-
-}
-
-void loop() {  // this loop will run continuously
-  
-  bar30_measure();
-
-  delay(1000);
-}
-
-
-void bar30_init(){
   // Initialize pressure sensor
   // Returns true if initialization was successful
   // We can't continue with the rest of the program unless we can initialize the sensor
-  while (!sensor_bar30.init()) {
+  while (!sensor.init()) {
     Serial.println("Init failed!");
     Serial.println("Are SDA/SCL connected correctly?");
     Serial.println("Blue Robotics Bar30: White=SDA, Green=SCL");
@@ -65,34 +50,29 @@ void bar30_init(){
     delay(5000);
   }
   
-  sensor_bar30.setModel(MS5837::MS5837_30BA);
-  sensor_bar30.setFluidDensity(1029); // kg/m^3 (freshwater, 1029 for seawater)
+  sensor.setModel(MS5837::MS5837_30BA);
+  sensor.setFluidDensity(1029); // kg/m^3 (freshwater, 1029 for seawater)
 }
 
-
-void bar30_measure(){
+void loop() {  // this loop will run continuously
   // Update pressure and temperature readings
-  sensor_bar30.read();
-
-  bar30_pressure = sensor_bar30.pressure();
-  bar30_temp = sensor_bar30.temperature();
-  bar30_depth = sensor_bar30.depth();
-  bar30_alt = sensor_bar30.altitude();
+  sensor.read();
 
   Serial.print("Pressure: "); 
-  Serial.print(bar30_pressure); 
+  Serial.print(sensor.pressure()); 
   Serial.println(" mbar");
   
   Serial.print("Temperature: "); 
-  Serial.print(bar30_temp); 
+  Serial.print(sensor.temperature()); 
   Serial.println(" deg C");
   
   Serial.print("Depth: "); 
-  Serial.print(bar30_depth); 
+  Serial.print(sensor.depth()); 
   Serial.println(" m");
   
   Serial.print("Altitude: "); 
-  Serial.print(bar30_alt); 
+  Serial.print(sensor.altitude()); 
   Serial.println(" m above mean sea level");
 
+  delay(1000);
 }

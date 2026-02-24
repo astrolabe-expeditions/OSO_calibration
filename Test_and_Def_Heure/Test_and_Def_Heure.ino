@@ -1,16 +1,3 @@
-/*
-Programme pour la mise à l'heure d'une horloge SD3031 ou DS3231: 
-1- ouvrir dans un navigateur un serveur de temps, par exemple sur le site https://time.is
-2 - charger le programme et ouvrir le moniteur serie 
-3 - Entrer la date au format YYYY-MM-DD HH:MM:SS
-4 - Appuyer sur la touche entrée pour synchroniser (prévoir d'appuyer sur entrée 1s avant l'heure exacte (durée d'exécution du code)
-
-Format date : 
-Exemple : Taper 2023-06-20 15:23:45 pour mettre à la date du 20 juin 2023 à 15h23min45s"
-
-*/
-
-
 
 // Pour horloge RTC
 #include <DS3231.h>
